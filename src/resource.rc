@@ -1,0 +1,46 @@
+#include "resource.h"
+#include <windows.h>
+
+IDI_APP_ICON ICON "assets\\icon.ico"
+
+// embedded UI (single-file exe): paths relative to this .rc (src\)
+IDR_UI_INDEX      RCDATA "..\\ui\\index.html"
+IDR_UI_APP        RCDATA "..\\ui\\app.js"
+IDR_UI_STYLE      RCDATA "..\\ui\\style.css"
+IDR_UI_COLORPICK  RCDATA "..\\ui\\colorpicker.js"
+IDR_ITEM_END_CRYSTAL RCDATA "..\\ui\\assets\\end_crystal.png"
+IDR_ITEM_DIAMOND_SWORD RCDATA "..\\ui\\assets\\diamond_sword.png"
+IDR_ITEM_MACE RCDATA "..\\ui\\assets\\mace.png"
+IDR_ITEM_DIAMOND_SPEAR RCDATA "..\\ui\\assets\\diamond_spear.png"
+IDR_ITEM_TNT_MINECART RCDATA "..\\ui\\assets\\tnt_minecart.png"
+IDR_UI_GEAR RCDATA "..\\ui\\assets\\gear.svg"
+IDR_FONT_MINECRAFT RCDATA "..\\ui\\assets\\MinecraftRegular.otf"
+IDR_FONT_MINECRAFT_TTF RCDATA "..\\ui\\assets\\Minecraft.ttf"
+IDR_UI_GRASS_BLOCK RCDATA "..\\ui\\assets\\grass_block_v2.png"
+IDR_ITEM_CRAFTING_TABLE RCDATA "..\\ui\\assets\\crafting_table.png"
+IDR_UI_LOGO RCDATA "..\\ui\\assets\\logo.png"
+IDR_UI_AVATAR RCDATA "..\\ui\\assets\\avatar.png"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,6,0,0
+ PRODUCTVERSION 1,6,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "iWaitX App"
+      VALUE "FileDescription", "iWaitX Mod"
+      VALUE "ProductName", "iWaitX Mod"
+      VALUE "InternalName", "iWaitXMod"
+      VALUE "OriginalFilename", "iWaitXMod.exe"
+      VALUE "LegalCopyright", "Copyright (c) iWaitX App"
+      VALUE "FileVersion", "1.6.0.0"
+      VALUE "ProductVersion", "1.6.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

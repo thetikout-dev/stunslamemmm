@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iWaitX Mod</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- bg gradient layer (theme-tinted) -->
+  <div class="bg-gradient" id="bg-gradient"></div>
+
+  <!-- titlebar -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-left">
+      <img class="app-logo" src="assets/logo.png" alt="" />
+      <span class="app-title" id="app-title-text">iWaitX Mod</span>
+      <span class="app-sub">by iWaitX App</span>
+      <span class="active-chip" id="active-chip"><i></i><b id="active-chip-n">0</b>&nbsp;active</span>
+    </div>
+    <div class="titlebar-actions">
+      <button class="tb-btn" id="btn-help" title="How to use">&#63;</button>
+      <button class="tb-btn" id="btn-min" title="Minimise">&#8722;</button>
+      <button class="tb-btn close-btn" id="btn-close" title="Close">&#215;</button>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar" id="sidebar">
+
+      <div class="profile-block">
+        <div class="pfp-wrap">
+          <img class="pfp" id="pfp-img"
+               src="assets/avatar.png"
+               alt="avatar" crossorigin="anonymous" />
+          <div class="pfp-ring"></div>
+        </div>
+        <div class="profile-info">
+          <span class="profile-name" id="profile-name-display">user</span>
+          <span class="profile-status"><span class="status-dot"></span><span data-i18n="status.online">Online</span></span>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-section-label" data-i18n="nav.categories">CATEGORIES</div>
+      <ul class="nav-list" id="nav-list">
+        <li class="nav-item active" data-cat="crystal">
+          <img class="nav-icon mc-item-icon" src="assets/end_crystal.png" alt="End crystal" />
+          <span data-i18n="nav.crystal">Crystal</span>
+        </li>
+        <li class="nav-item" data-cat="sword">
+          <img class="nav-icon mc-item-icon" src="assets/diamond_sword.png" alt="Diamond sword" />
+          <span data-i18n="nav.sword">Sword</span>
+        </li>
+        <li class="nav-item" data-cat="mace">
+          <img class="nav-icon mc-item-icon" src="assets/mace.png" alt="Mace" />
+          <span data-i18n="nav.mace">Mace</span>
+        </li>
+        <li class="nav-item" data-cat="modern">
+          <img class="nav-icon mc-item-icon" src="assets/diamond_spear.png" alt="Diamond spear" />
+          <span data-i18n="nav.modern">Modern</span>
+        </li>
+        <li class="nav-item" data-cat="cart">
+          <img class="nav-icon mc-item-icon" src="assets/tnt_minecart.png" alt="TNT minecart" />
+          <span data-i18n="nav.cart">Cart</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-section-label" data-i18n="nav.other">OTHER</div>
+      <ul class="nav-list">
+        <li class="nav-item" data-cat="creator">
+          <img class="nav-icon mc-item-icon" src="assets/crafting_table.png" alt="Creator" />
+          <span data-i18n="nav.creator">Creator</span>
+        </li>
+        <li class="nav-item" data-cat="settings">
+          <img class="nav-icon mc-item-icon" src="assets/grass_block_v2.png" alt="Settings" />
+          <span data-i18n="nav.settings">Settings</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="footer-row"><span>Show / hide</span><kbd id="footer-openkey">Insert</kbd></div>
+        <div class="footer-ver">iWaitX Mod · v1.6.0</div>
+      </div>
+
+    </nav>
+
+    <!-- ── CONTENT ── -->
+    <main class="content" id="content">
+
+      <!-- MODULE PAGES -->
+      <div class="page" id="page-crystal">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.crystal.title">Crystal</h1>
+          <p class="content-desc" data-i18n="page.crystal.desc">End-crystal PvP modules.</p>
+        </div>
+        <div class="module-grid" id="grid-crystal"></div>
+      </div>
+
+      <div class="page hidden" id="page-sword">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.sword.title">Sword</h1>
+          <p class="content-desc" data-i18n="page.sword.desc">Sword PvP modules.</p>
+        </div>
+        <div class="module-grid" id="grid-sword"></div>
+      </div>
+
+      <div class="page hidden" id="page-mace">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.mace.title">Mace</h1>
+          <p class="content-desc" data-i18n="page.mace.desc">Mace PvP modules.</p>
+        </div>
+        <div class="module-grid" id="grid-mace"></div>
+      </div>
+
+      <div class="page hidden" id="page-modern">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.modern.title">Modern</h1>
+          <p class="content-desc" data-i18n="page.modern.desc">Modern PvP modules.</p>
+        </div>
+        <div class="module-grid" id="grid-modern"></div>
+      </div>
+
+      <div class="page hidden" id="page-cart">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.cart.title">Cart</h1>
+          <p class="content-desc" data-i18n="page.cart.desc">Minecart PvP modules.</p>
+        </div>
+        <div class="module-grid" id="grid-cart"></div>
+      </div>
+
+      <!-- CREATOR PAGE -->
+      <div class="page hidden" id="page-creator">
+        <div class="content-header creator-head">
+          <div>
+            <h1 class="content-title" data-i18n="page.creator.title">Creator</h1>
+            <p class="content-desc" data-i18n="page.creator.desc">Build your own macros from blocks. Up to 20 macros, 24 blocks each.</p>
+          </div>
+          <div class="creator-head-right">
+            <span class="creator-count" id="creator-count">0/20</span>
+            <button class="btn-action creator-new" id="btn-new-custom" data-i18n="creator.new">+ New macro</button>
+          </div>
+        </div>
+        <div class="module-grid" id="creator-list"></div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page hidden" id="page-settings">
+        <div class="content-header">
+          <h1 class="content-title" data-i18n="page.settings.title">Settings</h1>
+          <p class="content-desc" data-i18n="page.settings.desc">Themes, profiles, and preferences.</p>
+        </div>
+
+        <!-- THEMES -->
+        <div class="settings-section-label" data-i18n="sec.theme">THEME</div>
+        <div class="theme-grid" id="theme-grid"></div>
+
+        <!-- FONT -->
+        <div class="settings-section-label" style="margin-top:22px" data-i18n="sec.font">FONT</div>
+        <div class="font-options" id="font-options">
+          <button class="font-option" type="button" data-font="inter">
+            <span class="font-option-name">Inter</span>
+            <span class="font-option-preview" data-i18n="font.inter.desc">Obecny font aplikacji</span>
+          </button>
+          <button class="font-option minecraft-preview" type="button" data-font="minecraft">
+            <span class="font-option-name">Minecraft</span>
+            <span class="font-option-preview">Minecraft ABC 123</span>
+          </button>
+        </div>
+
+        <!-- BACKGROUND -->
+        <div class="settings-section-label" style="margin-top:22px" data-i18n="sec.background">BACKGROUND</div>
+        <div class="bg-modes" id="bg-modes">
+          <button class="bg-mode" type="button" data-bgmode="theme">
+            <span class="bg-mode-preview bg-prev-theme"></span>
+            <span class="bg-mode-name" data-i18n="bg.theme">Theme glow</span>
+          </button>
+          <button class="bg-mode" type="button" data-bgmode="solid">
+            <span class="bg-mode-preview" id="bg-prev-solid"></span>
+            <span class="bg-mode-name" data-i18n="bg.solid">Color</span>
+          </button>
+          <button class="bg-mode" type="button" data-bgmode="gradient">
+            <span class="bg-mode-preview" id="bg-prev-gradient"></span>
+            <span class="bg-mode-name" data-i18n="bg.gradient">Gradient</span>
+          </button>
+          <button class="bg-mode" type="button" data-bgmode="image">
+            <span class="bg-mode-preview bg-prev-image" id="bg-prev-image">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </span>
+            <span class="bg-mode-name" data-i18n="bg.image">Image</span>
+          </button>
+        </div>
+
+        <div class="bg-rows" id="bg-rows-solid" style="display:none">
+          <div class="settings-rows">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.color.title">Background color</div>
+                <div class="settings-row-desc" data-i18n="bg.color.desc">Flat color behind the whole app.</div>
+              </div>
+              <div class="settings-row-ctrl">
+                <div class="cp-swatch-btn" id="bg-color-swatch"></div>
+                <span class="cp-hex-display" id="bg-color-hex">#08080A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-rows" id="bg-rows-gradient" style="display:none">
+          <div class="settings-rows">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.gradA.title">First color</div>
+              </div>
+              <div class="settings-row-ctrl">
+                <div class="cp-swatch-btn" id="bg-grada-swatch"></div>
+                <span class="cp-hex-display" id="bg-grada-hex">#F5A623</span>
+              </div>
+            </div>
+            <div class="settings-row" style="margin-top:8px">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.gradB.title">Second color</div>
+              </div>
+              <div class="settings-row-ctrl">
+                <div class="cp-swatch-btn" id="bg-gradb-swatch"></div>
+                <span class="cp-hex-display" id="bg-gradb-hex">#6D28D9</span>
+              </div>
+            </div>
+            <div class="settings-row" style="margin-top:8px">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.angle.title">Angle</div>
+              </div>
+              <div class="settings-row-ctrl bg-slider-ctrl" id="bg-angle-slider"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-rows" id="bg-rows-image" style="display:none">
+          <div class="settings-rows">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.image.title">Image</div>
+                <div class="settings-row-desc" data-i18n="bg.image.desc">JPG, PNG or GIF (animated OK), stored locally in the app.</div>
+              </div>
+              <div class="settings-row-ctrl">
+                <button class="btn-action" id="btn-bg-choose" data-i18n="bg.choose">Choose</button>
+                <button class="btn-action btn-danger" id="btn-bg-remove" data-i18n="bg.remove">Remove</button>
+                <input type="file" id="bg-file-input" accept="image/*" style="display:none" />
+              </div>
+            </div>
+            <div class="settings-row" id="bg-image-preview-row" style="margin-top:8px">
+              <img id="bg-image-preview" alt="Background preview" />
+            </div>
+            <div class="settings-row" style="margin-top:8px">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.blur.title">Blur</div>
+              </div>
+              <div class="settings-row-ctrl bg-slider-ctrl" id="bg-blur-slider"></div>
+            </div>
+            <div class="settings-row" style="margin-top:8px">
+              <div class="settings-row-info">
+                <div class="settings-row-title" data-i18n="bg.dim.title">Dim</div>
+              </div>
+              <div class="settings-row-ctrl bg-slider-ctrl" id="bg-dim-slider"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HUMANIZE -->
+        <div class="settings-section-label" style="margin-top:22px" data-i18n="sec.humanize">HUMANIZE</div>
+        <div class="settings-rows">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.humanize.title">Humanize clicks</div>
+              <div class="settings-row-desc" data-i18n="set.humanize.desc">Randomizes click holds everywhere and adds small gaps in spam loops. One-shot combos stay exact.</div>
+            </div>
+            <div class="toggle-pill" id="toggle-humanize" data-on="false">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-row" style="margin-top:8px">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.press.title">Press delay (ms)</div>
+              <div class="settings-row-desc" data-i18n="set.press.desc">Random hold time per click, min – max.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <input type="number" class="ctrl-number" id="humanize-press-min" min="1" max="200" value="8">
+              <span class="ctrl-unit">–</span>
+              <input type="number" class="ctrl-number" id="humanize-press-max" min="1" max="200" value="18">
+              <span class="ctrl-unit">ms</span>
+            </div>
+          </div>
+
+          <div class="settings-row" style="margin-top:8px">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.release.title">Release delay (ms)</div>
+              <div class="settings-row-desc" data-i18n="set.release.desc">Random extra gap after spam clicks, min – max.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <input type="number" class="ctrl-number" id="humanize-rel-min" min="0" max="200" value="0">
+              <span class="ctrl-unit">–</span>
+              <input type="number" class="ctrl-number" id="humanize-rel-max" min="0" max="200" value="8">
+              <span class="ctrl-unit">ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GENERAL SETTINGS -->
+        <div class="settings-section-label" style="margin-top:22px" data-i18n="sec.general">GENERAL</div>
+        <div class="settings-rows">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.streamproof.title">Streamproof</div>
+              <div class="settings-row-desc" data-i18n="set.streamproof.desc">Hide the window from all screen capture, OBS, screenshots and recordings.</div>
+            </div>
+            <div class="toggle-pill" id="toggle-streamproof" data-on="false">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.mconly.title">Tylko w Minecraft</div>
+              <div class="settings-row-desc" data-i18n="set.mconly.desc">Makra działają tylko gdy aktywne jest okno Minecraft (tytuł zawiera „Minecraft” lub klasa GLFW).</div>
+            </div>
+            <div class="toggle-pill" id="toggle-minecraft-only" data-on="false">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.chatpause.title">Chat pause</div>
+              <div class="settings-row-desc" data-i18n="set.chatpause.desc">Pause all macros when chat opens. The chat key still works normally in Minecraft.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <div class="toggle-pill" id="toggle-chat-pause" data-on="false"><div class="toggle-knob"></div></div>
+              <div class="ctrl-bind" id="bind-chat-pause">None</div>
+              <input type="range" class="chat-pause-slider" id="chat-pause-duration" min="1" max="60" step="1" value="1">
+              <span class="ctrl-unit" id="chat-pause-duration-value">1 s</span>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.panickey.title">Panic key</div>
+              <div class="settings-row-desc" data-i18n="set.panickey.desc">One press kills all macros instantly. Press again to turn them back on.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <div class="toggle-pill" id="toggle-panic-key" data-on="false"><div class="toggle-knob"></div></div>
+              <div class="ctrl-bind" id="bind-panic-key">None</div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.openkey.title">Klawisz otwierania (Insert)</div>
+              <div class="settings-row-desc" data-i18n="set.openkey.desc">Domyślny klawisz otwierania i ukrywania clienta to Insert. Możesz go zmienić w ustawieniach na jaki tylko chcesz.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <div class="ctrl-bind" id="bind-open-key">Insert</div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.logs.title">Logs</div>
+              <div class="settings-row-desc" data-i18n="set.logs.desc">Open a debug console window with technical info: triggered macros, executed sequence steps and timings.</div>
+            </div>
+            <div class="toggle-pill" id="toggle-logs" data-on="false">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title" data-i18n="set.discord.title">Discord account (optional)</div>
+              <div class="settings-row-desc" id="discord-account-desc" data-i18n="set.discord.desc">Link your Discord account to display your avatar and name. Completely optional, all macros work without it.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <button class="btn-action" id="btn-discord-login" data-i18n="discord.link">Link Discord</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP / SOUND -->
+        <div class="settings-section-label" style="margin-top:22px">APP</div>
+        <div class="settings-rows">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title">App name</div>
+              <div class="settings-row-desc">Changes the name in the title bar, the window title and the browser tab.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <input type="text" class="ctrl-text" id="app-name-input" maxlength="24" spellcheck="false" autocomplete="off" value="iWaitX Mod">
+              <button class="btn-action" id="btn-app-name-save" type="button">Save</button>
+              <button class="btn-action" id="btn-app-name-reset" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-title">Click sound</div>
+              <div class="settings-row-desc">Plays a soft click when you press buttons, toggles and tabs.</div>
+            </div>
+            <div class="settings-row-ctrl">
+              <div class="toggle-pill" id="toggle-click-sound" data-on="true"><div class="toggle-knob"></div></div>
+              <input type="range" class="chat-pause-slider" id="click-volume" min="0" max="100" step="5" value="40">
+              <span class="ctrl-unit" id="click-volume-value">40%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILES -->
+        <div class="settings-section-label" style="margin-top:22px" data-i18n="sec.profiles">PROFILES</div>
+        <div class="profiles-panel">
+          <div class="profiles-list" id="profiles-list"></div>
+          <div class="profiles-actions">
+            <button class="btn-action" id="btn-new-profile" data-i18n="btn.new">+ New</button>
+            <button class="btn-action" id="btn-save-profile" data-i18n="btn.save">Save</button>
+            <button class="btn-action btn-danger" id="btn-delete-profile" data-i18n="btn.delete">Delete</button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- first-run onboarding: blurred intro over the live GUI -->
+  <div id="onboarding-overlay" class="hidden" aria-hidden="true">
+    <div class="onb-orb onb-orb-a"></div>
+    <div class="onb-orb onb-orb-b"></div>
+    <div class="onb-card">
+      <div class="onb-badge">
+        <img src="assets/end_crystal.png" alt="" />
+        <span>FIRST LAUNCH</span>
+      </div>
+      <h1 class="onb-title">How to use <span>macro</span></h1>
+      <p class="onb-sub">Three quick steps and you're ready to roll.</p>
+
+      <div class="onb-steps">
+        <div class="onb-step" style="--d:0.15s">
+          <div class="onb-icon"><span class="onb-keycap">INS</span></div>
+          <div class="onb-text">
+            <div class="onb-step-title">Show &amp; hide with <b>Insert</b></div>
+            <div class="onb-step-desc">Press <b>Insert</b> anywhere to show or hide the macro. You can change this key in Settings.</div>
+          </div>
+          <div class="onb-num">1</div>
+        </div>
+
+        <div class="onb-step" style="--d:0.28s">
+          <div class="onb-icon"><img src="assets/diamond_sword.png" alt="Sword" /></div>
+          <div class="onb-text">
+            <div class="onb-step-title">Add your own binds</div>
+            <div class="onb-step-desc">Nothing works until you set keys. Click any <span class="onb-pill-demo">None</span> pill on a module and press your key.</div>
+          </div>
+          <div class="onb-num">2</div>
+        </div>
+
+        <div class="onb-step" style="--d:0.41s">
+          <div class="onb-icon"><img src="assets/grass_block_v2.png" alt="Grass block" /></div>
+          <div class="onb-text">
+            <div class="onb-step-title">Play inside Minecraft</div>
+            <div class="onb-step-desc">Macros fire only when a Minecraft window is focused. Enable a module with the <span class="onb-power-demo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18.36 6.64A9 9 0 1 1 5.64 5.64"/><line x1="12" y1="2" x2="12" y2="12"/></svg></span> switch first.</div>
+          </div>
+          <div class="onb-num">3</div>
+        </div>
+      </div>
+
+      <div class="onb-foot">
+        <div class="onb-tip">
+          <img src="assets/mace.png" alt="" />
+          <span>Tip: hold-keys spam while held, single keys fire once.</span>
+        </div>
+        <button class="onb-cta" id="btn-onboarding-ok" type="button">
+          <span>Let's go</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- keybind capture overlay -->
+  <div class="keybind-overlay hidden" id="keybind-overlay">
+    <div class="keybind-modal">
+      <p data-i18n="cap.title">Press any key or mouse button…</p>
+      <span class="keybind-hint" data-i18n="cap.hint">Esc clears (None)</span>
+    </div>
+  </div>
+
+  <!-- unified modal (replaces all alert/confirm/prompt) -->
+  <div id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title" id="modal-title"></div>
+      <p class="modal-body" id="modal-body" style="display:none"></p>
+      <input type="text" class="modal-input" id="modal-input" style="display:none" autocomplete="off" spellcheck="false" />
+      <div class="modal-actions">
+        <button class="modal-btn" id="modal-cancel" style="display:none">Cancel</button>
+        <button class="modal-btn primary" id="modal-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-host"></div>
+
+  <script src="colorpicker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
